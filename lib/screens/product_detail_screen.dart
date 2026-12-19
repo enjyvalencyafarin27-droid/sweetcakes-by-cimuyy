@@ -1,14 +1,130 @@
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/product.dart';
 import '../providers/cart_provider.dart';
 
 class ProductDetailScreen extends StatelessWidget {
-  final Product product; const ProductDetailScreen({super.key, required this.product});
-  @override Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('Detail Produk')), body: ListView(padding: const EdgeInsets.all(18), children: [
-    ClipRRect(borderRadius: BorderRadius.circular(18), child: AspectRatio(aspectRatio: 1, child: Image.network(product.imageUrl, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.cake, size: 100, color: Colors.pink)))),
-    const SizedBox(height: 18), Text(product.name, style: const TextStyle(fontSize: 23, fontWeight: FontWeight.bold)), Text(product.category, style: const TextStyle(color: Colors.grey)),
-    const SizedBox(height: 8), Text('Rp ${product.price.toStringAsFixed(0)}', style: const TextStyle(fontSize: 20, color: Colors.pink, fontWeight: FontWeight.bold)), const SizedBox(height: 12), Text(product.description),
-    const SizedBox(height: 24), FilledButton.icon(onPressed: () { context.read<CartProvider>().add(product); ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Produk ditambahkan ke keranjang'))); }, icon: const Icon(Icons.add_shopping_cart), label: const Text('Tambah ke Keranjang'))
-  ]));
+  final Product product;
+
+  const ProductDetailScreen({
+    super.key,
+    required this.product,
+  });
+
+  String formatRupiah(double price) {
+    final digits = price.toStringAsFixed(0);
+    final result = StringBuffer();
+
+    for (int i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % 3 == 0) {
+        result.write('.');
+      }
+      result.write(digits[i]);
+    }
+    return 'Rp ${result.toString()}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFFFF8FA),
+      appBar: AppBar(
+        title: const Text('Detail Produk'),
+        backgroundColor: const Color(0xFFFFE5ED),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(18),
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: product.imageUrl.isEmpty
+                  ? const Icon(
+                      Icons.cake_outlined,
+                      size: 100,
+                      color: Colors.pink,
+                    )
+                  : Image.network(
+                      product.imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => const Icon(
+                        Icons.cake_outlined,
+                        size: 100,
+                        color: Colors.pink,
+                      ),
+                    ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Text(
+            product.category.toUpperCase(),
+            style: const TextStyle(
+              color: Color(0xFFD66F91),
+              fontWeight: FontWeight.bold,
+              letterSpacing: 1,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            product.name,
+            style: const TextStyle(
+              fontSize: 25,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF49343C),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            formatRupiah(product.price),
+            style: const TextStyle(
+              fontSize: 23,
+              color: Color(0xFFD66F91),
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 18),
+          const Text(
+            'Deskripsi Produk',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            product.description,
+            style: const TextStyle(
+              fontSize: 15,
+              height: 1.5,
+              color: Colors.black87,
+            ),
+          ),
+          const SizedBox(height: 28),
+          SizedBox(
+            height: 52,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFFE98BAA),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              onPressed: () {
+                context.read<CartProvider>().add(product);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Produk ditambahkan ke keranjang'),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.add_shopping_cart),
+              label: const Text('Tambah ke Keranjang'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

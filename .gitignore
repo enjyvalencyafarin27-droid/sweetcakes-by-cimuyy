@@ -13,3 +13,13 @@ android/key.properties
 *.keystore
 google-services.json
 GoogleService-Info.plist
+
+# File backup dan log sementara
+*.backup
+*.backup*
+firebase-debug.log
+hs_err_pid*.log
+
+# File sementara sistem
+*.tmp
+*.log
