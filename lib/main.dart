@@ -1,3 +1,4 @@
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -35,6 +36,8 @@ class SweetcakesApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const Color pink = Color(0xFFE98BAA);
+    const Color background = Color(0xFFFFF8FA);
+    const Color darkPink = Color(0xFFD66F91);
 
     return ChangeNotifierProvider(
       create: (context) => CartProvider(),
@@ -46,20 +49,22 @@ class SweetcakesApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(
             seedColor: pink,
           ),
-          scaffoldBackgroundColor: const Color(0xFFFFF8FA),
+          scaffoldBackgroundColor: background,
+
           appBarTheme: const AppBarTheme(
             backgroundColor: Color(0xFFFFE5ED),
             centerTitle: true,
           ),
+
           inputDecorationTheme: InputDecorationTheme(
             filled: true,
             fillColor: Colors.white,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(14),
             ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(
+            enabledBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(14)),
+              borderSide: BorderSide(
                 color: Color(0xFFF2C6D4),
               ),
             ),
@@ -69,6 +74,34 @@ class SweetcakesApp extends StatelessWidget {
                 color: pink,
                 width: 2,
               ),
+            ),
+          ),
+
+          // Tema tombol utama
+          filledButtonTheme: FilledButtonThemeData(
+            style: FilledButton.styleFrom(
+              backgroundColor: pink,
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 14,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
+
+          // Tema notifikasi aplikasi
+          snackBarTheme: SnackBarThemeData(
+            backgroundColor: darkPink,
+            contentTextStyle: const TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+            ),
+            behavior: SnackBarBehavior.floating,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
             ),
           ),
         ),
