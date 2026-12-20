@@ -70,11 +70,12 @@ class ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.zero,
-      elevation: 2,
+     elevation: 3,
+     shadowColor: const Color(0xFFE98BAA).withValues(alpha: 0.18),
       color: Colors.white,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         side: const BorderSide(color: Color(0xFFF5DCE5)),
       ),
       child: InkWell(
