@@ -25,6 +25,47 @@ class ProductDetailScreen extends StatelessWidget {
     return 'Rp ${result.toString()}';
   }
 
+  Widget _buildProductImage() {
+    if (product.imageUrl.isEmpty) {
+      return _placeholder();
+    }
+
+    if (product.imageUrl.startsWith('assets/')) {
+      return Image.asset(
+        product.imageUrl,
+        fit: BoxFit.cover,
+        width: double.infinity,
+        errorBuilder: (_, __, ___) => _placeholder(),
+      );
+    }
+
+    return Image.network(
+      product.imageUrl,
+      fit: BoxFit.cover,
+      width: double.infinity,
+      loadingBuilder: (context, child, progress) {
+        if (progress == null) return child;
+
+        return const Center(
+          child: CircularProgressIndicator(
+            color: Color(0xFFE98BAA),
+          ),
+        );
+      },
+      errorBuilder: (_, __, ___) => _placeholder(),
+    );
+  }
+
+  Widget _placeholder() {
+    return const Center(
+      child: Icon(
+        Icons.cake_outlined,
+        size: 100,
+        color: Color(0xFFD78AA2),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,6 +73,8 @@ class ProductDetailScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Detail Produk'),
         backgroundColor: const Color(0xFFFFE5ED),
+        foregroundColor: const Color(0xFF49343C),
+        elevation: 0,
       ),
       body: ListView(
         padding: const EdgeInsets.all(18),
@@ -40,21 +83,10 @@ class ProductDetailScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             child: AspectRatio(
               aspectRatio: 1,
-              child: product.imageUrl.isEmpty
-                  ? const Icon(
-                      Icons.cake_outlined,
-                      size: 100,
-                      color: Colors.pink,
-                    )
-                  : Image.network(
-                      product.imageUrl,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => const Icon(
-                        Icons.cake_outlined,
-                        size: 100,
-                        color: Colors.pink,
-                      ),
-                    ),
+              child: Container(
+                color: const Color(0xFFFFF1F5),
+                child: _buildProductImage(),
+              ),
             ),
           ),
           const SizedBox(height: 20),
@@ -90,6 +122,7 @@ class ProductDetailScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.bold,
+              color: Color(0xFF49343C),
             ),
           ),
           const SizedBox(height: 8),
@@ -107,15 +140,21 @@ class ProductDetailScreen extends StatelessWidget {
             child: FilledButton.icon(
               style: FilledButton.styleFrom(
                 backgroundColor: const Color(0xFFE98BAA),
+                foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
               ),
               onPressed: () {
                 context.read<CartProvider>().add(product);
+
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('Produk ditambahkan ke keranjang'),
+                    content: Text(
+                      'Produk ditambahkan ke keranjang',
+                    ),
+                    backgroundColor: Color(0xFFD66F91),
+                    behavior: SnackBarBehavior.floating,
                   ),
                 );
               },
